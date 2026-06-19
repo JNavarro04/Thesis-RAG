@@ -2,7 +2,7 @@
 
 BSc AI thesis project, Radboud University. Compares two chunking strategies
 (fixed-size vs. semantic) in a RAG pipeline built for a virtual supermarket
-guide. This repo only covers the Python evaluation side — no Unity code here.
+guide. This repo only covers the Python evaluation side - no Unity code here.
 
 ## Setup
 
