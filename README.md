@@ -11,7 +11,7 @@ pip install -r requirements.txt
 cp .env.example .env   # add your OPENAI_API_KEY
 ```
 
-Python: FILL IN your version. Heads up: ragas==0.4.3 doesn't work on Python 3.14.
+Python 3.10. Heads up: ragas==0.4.3 doesn't work on Python 3.14.
 
 ## Pipeline
 
@@ -24,19 +24,19 @@ Python: FILL IN your version. Heads up: ragas==0.4.3 doesn't work on Python 3.14
 
 ## How to reproduce
 
-1. \`pipeline/fixed_chunker.py\` and \`pipeline/semantic_chunker.py\` chunk the
+1. `pipeline/fixed_chunker.py` and `pipeline/semantic_chunker.py` chunk the
    guidebook two ways
-2. \`pipeline/indexer.py\` builds the ChromaDB index
-3. \`evaluation/evaluate.py\` runs retrieval + generation against the 150 QA
-   pairs in \`data/qa_dataset.json\`
-4. \`evaluation/thesis_results.ipynb\` has the stats and final tables
+2. `pipeline/indexer.py` builds the ChromaDB index
+3. `evaluation/evaluate.py` runs retrieval + generation against the 150 QA
+   pairs in `data/qa_dataset.json`
+4. `evaluation/thesis_results.ipynb` has the stats and final tables
    (Wilcoxon signed-rank, paired, n=150)
 
 ## Data
 
-- \`data/guidebook.txt\` — the knowledge base
-- \`data/qa_dataset.json\` — 150 QA pairs across 5 categories
-- \`data/chunks_fixed.json\` / \`chunks_semantic.json\` — precomputed chunks
+- `data/guidebook.txt` — the knowledge base
+- `data/qa_dataset.json` — 150 QA pairs across 5 categories
+- `data/chunks_fixed.json` / `chunks_semantic.json` — precomputed chunks
 
 ## Metrics
 
@@ -45,4 +45,6 @@ citation faithfulness (Wallat et al., 2025), context precision/recall, latency.
 
 ## Hardware
 
-FILL IN: CPU / RAM used for the latency numbers.
+MacBook Pro 2020, Apple M1, 8-core, 8GB RAM. All latency numbers in
+`evaluation/indexing_latency.json` and the results CSVs were measured on this
+machine.
