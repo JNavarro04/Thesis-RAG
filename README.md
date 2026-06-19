@@ -8,7 +8,6 @@ guide. This repo only covers the Python evaluation side - no Unity code here.
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env   # add your OPENAI_API_KEY
 ```
 
 Python 3.10. Heads up: ragas==0.4.3 doesn't work on Python 3.14.
