@@ -1,0 +1,9 @@
+openai
+chromadb
+sentence-transformers
+numpy
+pandas
+scipy
+ragas==0.4.3
+jupyter
+matplotlib

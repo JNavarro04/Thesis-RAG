@@ -1,0 +1,794 @@
+[
+  {
+    "chunk_id": "semantic_000",
+    "text": "INFORMATION ABOUT THE DOCUMENT",
+    "char_start": 81,
+    "char_end": 111,
+    "token_count": 4,
+    "entry_header": "INFORMATION ABOUT THE DOCUMENT"
+  },
+  {
+    "chunk_id": "semantic_001",
+    "text": "This guidebook is the source of truth for all facts about the supermarket environment. It is the only document given as a knowledge base.\nEach entry is written as complete, self-contained manner so that a retrieved chunk contains all the information needed to answer the question\nwithout requiring context from surrounding chunks. Entries repeat key facts (such as a zone's location) so any single chunk can stand on its\nown when retrieved.\n\nCanonical IDs:\n- ZONE_XX  : named zones and sections of the store\n- AISLE_XX : walkable corridors between shelf rows or between a shelf and a wall\n- FEAT_XX  : special features e.g. a cart, supply cart, barriers, etc.\n- ITEM_XX  : products with fixed locations\n- ROUTE_XX : navigation instructions between two locations\n\nDIRECTIONAL CONVENTION\n\nAll \"left\" and \"right\" references are given from the customer's point of view, where the default view is facing south into the store after entering\nthrough the main entrance. This means:\n\n- \"Right\" (from customer view) = west (compass direction)\n- \"Left\" (from customer view) = east (compass direction)\n- \"Ahead\" or \"in front\" (from customer view) = south\n- \"Behind\" (from customer view) = north (towards the entrance)\n\nFor example, when the document says \"the produce section is on the right when entering\", this means it is in the north-WEST corner, to the customer's right\nbecause the customer is facing south.\n\nCompass directions (north, south, east, west) are absolute and refer to walls. Compass directions are given from a birds eye view of the supermarket:\n- North wall: the wall containing the entrance.\n- South wall: the wall containing Fridge 2 and Fridge 3.\n- East wall: the wall containing the TV screen.\n- West wall: the wall in front of which Fridge 1 sits.\n\nCompass directions are used to avoid ambiguity in directions.",
+    "char_start": 192,
+    "char_end": 2014,
+    "token_count": 303,
+    "entry_header": "This guidebook is the source of truth for all facts about the supermarket environment. It is the only document given as a knowledge base."
+  },
+  {
+    "chunk_id": "semantic_002",
+    "text": "SECTION 0: SUPERMARKET ENVIRONMENT OVERVIEW",
+    "char_start": 2101,
+    "char_end": 2144,
+    "token_count": 5,
+    "entry_header": "SECTION 0: SUPERMARKET ENVIRONMENT OVERVIEW"
+  },
+  {
+    "chunk_id": "semantic_003",
+    "text": "The supermarket is a single open room. The entrance is in the centre of the north wall. When entering, customers face south into the store (customer's point of view).\nThe west side of the store contains the fresh produce displays in the north-west corner and the main shelving area below them, made up of four vertical shelf rows.\nThe east side of the store contains the cashier desk in the north-east corner, the bakery shelves below the barriers (which sit just south of the entrance\nfor crowd control, to avoid direct random access to the store), and the east shelving area of three horizontal shelf rows. The south wall and south-west corner house\nthree fridges and two freezers.\nThe \"Fresh Food\" decorated wall runs along the west half (customer's right) of the north wall (indicating where the fresh food section is), ending at the entrance. The right\nhalf of the north wall is plain. A TV screen is mounted on the east wall in the north-east corner, in front of the cashier's desk.\n\nFloor plan, birds-eye view (north = top, entrance = north-centre):",
+    "char_start": 2225,
+    "char_end": 3281,
+    "token_count": 183,
+    "entry_header": "The supermarket is a single open room. The entrance is in the centre of the north wall. When entering, customers face south into the store (customer's point of view)."
+  },
+  {
+    "chunk_id": "semantic_004",
+    "text": "- North wall west half (customer's right): \"Fresh Food\" decorated wall.\n- North wall east half (customer's left): plain wall, with a TV at the far east end mounted on the east wall.\n- Entrance: centre of north wall, with a basket pile to its right and a shopping cart bay to its left from the customer's view.\n- North-east corner: the cashier desk (exit only, customers leave through here after paying and cannot be used as entrance to the store).\n- North-west corner: fresh section shelving (two display tables with fruit and vegetables).\n- Centre-west: the main shelving area, with four vertical shelf rows (Shelf 1, Shelf 2, Shelf 3, Shelf 4) running north to south. Shelf 1 is westernmost whilst\n  Shelf 4 is easternmost.\n- Centre-north: barrier queue dividers, immediately south of the entrance. These barriers block direct southward passage from the entrance; customers must enter\n  the main store through the fresh produce section (ZONE_02). Below the barriers are the two bakery shelves, which sit to the west of the cashier desk.\n- Centre-east: the east shelving area (ZONE_09), containing three horizontal shelf rows (Shelf A, Shelf B, Shelf C) stacked from north to south. Shelf A is northernmost whilst Shelf C is southernmost.\n- South-west corner: Fridge 1 (the dairy fridge), against the west wall. It ends before AISLE_01 begins, meaning no overlap between Fridge 1 and the west wall corridor.\n- South-centre: Freezer 1 and Freezer 2, side by side. Freezer 1 is to the west of Freezer 2 and viceversa.\n- South wall: Fridge 2 and Fridge 3, side by side, to the east of Fridge 1, along the south wall. Fridge 2 is to the west of Fridge 3.\n- West wall corridor (AISLE_01): a narrow corridor between Shelf 1 and the west wall, with a re-supply cart parked near the north end.\n- East side: open floor space east of the east shelving area, leading to the east wall where the TV is mounted.\n\nCustomer flow: when entering, customers must go right and through the fresh produce section, and can navigate through open spaces to the cashier desk,\nwhich leads to the exit (same door as entrance).\n\nThe supermarket is a single-room indoor store designed as a research environment for a virtual human guide. The store contains all the categories\nlisted in Sections 1, 2, and 6: fresh produce, bakery, dairy, three fridges, two freezers, and seven shelf rows of packaged goods, household items, and\npet supplies.\n\nThe virtual human guide of the supermarket is known as the VH. The VH exists to help customers find products and locations within the supermarket. The VH\ndoes not physically move through the store; the VH answers questions verbally about where items are and how to navigate to them. The VH knows\neverything contained in this guidebook and nothing else.",
+    "char_start": 3285,
+    "char_end": 6051,
+    "token_count": 474,
+    "entry_header": "- North wall west half (customer's right): \"Fresh Food\" decorated wall."
+  },
+  {
+    "chunk_id": "semantic_005",
+    "text": "SECTION 1: ZONES AND NAMED AREAS",
+    "char_start": 6137,
+    "char_end": 6169,
+    "token_count": 6,
+    "entry_header": "SECTION 1: ZONES AND NAMED AREAS"
+  },
+  {
+    "chunk_id": "semantic_006",
+    "text": "ZONE_01 — Entrance Area\n\nName: Entrance Area\nID: ZONE_01\nLocation: Centre of the north wall.\nDescription: The entrance to the supermarket is in the centre of the north wall. When entering, customers face south into the store.\nFrom the customer's view, the basket pile is to the right of the entrance and the shopping cart bay is to the left of the entrance.\nDirectly ahead of the entrance, the barrier queue dividers (FEAT_03) block straight passage south and customers must turn right and walk through the\nfresh produce section to enter the rest of the store. The entrance is the only entry and exit point of the store. Customers leave through the cashier area after paying.\nAdjacent zones: ZONE_02 (Fresh Produce Section, to the right upon entry and north-west of the store), ZONE_08 (Cashier Area, to the left upon entry),\nFEAT_03 (Barrier Queue Dividers, directly ahead looking south).\nSynonyms a customer might use: entrance, entry, front door, way in, way out, front of the store.",
+    "char_start": 6333,
+    "char_end": 7319,
+    "token_count": 165,
+    "entry_header": "ZONE_01 — Entrance Area"
+  },
+  {
+    "chunk_id": "semantic_007",
+    "text": "ZONE_02 — Fresh Produce Section\n\nName: Fresh Produce Section\nID: ZONE_02\nLocation: North-west corner of the store, immediately right after entering from the customer's view.\nDescription: The fresh produce section is in the north-west area of the store. It sits beneath the \"Fresh Food\" decorated wall on the north wall. The section\ncontains two open display tables of fruit and vegetables: one large horizontal table and one vertical table beside it. A shopping cart is parked\nnearby. This is the only location in the store where fresh fruit and vegetables are sold. Products in the fresh produce section include fresh\nfruit (apples, bananas, oranges, grapes, lemons, pears, etc.) and fresh vegetables (tomatoes, lettuce, peppers, onions, potatoes, carrots, etc.).\nBecause the barriers block direct passage from the entrance, the fresh produce section is the gateway through which all customers enter the main store.\nAdjacent zones: ZONE_01 (Entrance Area, to the east), ZONE_05 (Main Shelving Area, ahead/south), AISLE_01 (West Wall Corridor, to the south), AISLE_02, AISLE_03, AISLE_04.\nSynonyms a customer might use: produce section, fresh section, fruit and vegetable section, vegetable aisle, fruit stand, vegetable stand.",
+    "char_start": 7406,
+    "char_end": 8633,
+    "token_count": 184,
+    "entry_header": "ZONE_02 — Fresh Produce Section"
+  },
+  {
+    "chunk_id": "semantic_008",
+    "text": "ZONE_03 — Dairy Fridge\n\nName: Dairy Fridge (Fridge 1)\nID: ZONE_03\nLocation: South-west corner of the store, against the west wall.\nDescription: The dairy fridge is Fridge 1, located in the south-west corner of the store, against the west wall. It is a large upright fridge. Fridge 1 contains\ndairy products: milk, cheese, yoghurt, butter, eggs, and cream. Fridge 1 ends before AISLE_01 begins meaning there is no overlap between Fridge 1 and the west wall corridor.\nFrom a customer who has walked south through the\nmain shelving area, Fridge 1 is at the far end on the right (west).\nAdjacent zones: ZONE_06 (Frozen Foods Section, to the east), AISLE_01 (West Wall Corridor, to the north), ZONE_07 (Fridge 2 and Fridge 3, to the east).\nSynonyms a customer might use: dairy section, dairy fridge, dairy aisle, milk, milk section.",
+    "char_start": 8716,
+    "char_end": 9543,
+    "token_count": 139,
+    "entry_header": "ZONE_03 — Dairy Fridge"
+  },
+  {
+    "chunk_id": "semantic_009",
+    "text": "ZONE_04 — Bakery Section\n\nName: Bakery Section\nID: ZONE_04\nLocation: Centre-north of the store, just south of the barrier dividers, to the west (customer's right) of the cashier desk.\nDescription: The bakery section is in the centre-north area of the store, positioned just south of the barrier queue dividers. It consists of two bakery shelves.\nFrom the customer's view, the bakery is to the right of the cashier desk; which means it sits west of the cashier. There is open floor space between the bakery\nshelves and the cashier desk. The bakery section contains baked items such as bread, baguettes, croissants, pastries, muffins, and bread rolls. This is the only location in\nthe store where freshly baked items are sold.\nAdjacent zones: ZONE_08 (Cashier Area, to the customer's left/east), ZONE_09 (East Shelving Area, ahead/south), FEAT_03 (Barrier Queue Dividers, to the north), ZONE_05 (Main\nShelving Area, to the south-west).\nSynonyms a customer might use: bakery, bread section, bread aisle, pastry section, the bakery shelves.",
+    "char_start": 9628,
+    "char_end": 10664,
+    "token_count": 163,
+    "entry_header": "ZONE_04 — Bakery Section"
+  },
+  {
+    "chunk_id": "semantic_010",
+    "text": "ZONE_05 — Main Shelving Area\n\nName: Main Shelving Area\nID: ZONE_05\nLocation: Centre-west of the store, between the produce section to the north and the frozen foods section to the south.\nDescription: The main shelving area occupies the centre-west portion of the store. It contains four vertical shelf rows: Shelf 1, Shelf 2, Shelf 3, and Shelf 4.\nAll shelves run north to south, parallel to each other. Shelf 1 is the westernmost (the customer's right when facing south); Shelf 4 is the easternmost (the customer's\nleft when facing south). Between the west wall and Shelf 1 is AISLE_01, between Shelf 1 and Shelf 2 is AISLE_02, between Shelf 2 and Shelf 3 is AISLE_03, between Shelf 3\nand Shelf 4 is AISLE_04. The shelves contain packaged food and dry items. Shelf 1 holds beverages. Shelf 2 holds pasta, rice, and cereals. Shelf 3 holds canned and jarred\ngoods. Shelf 4 holds snacks, candy, and items of the sort.\nAdjacent zones: ZONE_02 (Fresh Produce Section, to the north), ZONE_06 (Frozen Foods Section, to the south), ZONE_09 (East Shelving Area, to the east), AISLE_01 (West\nWall Corridor, to the west).\nSynonyms a customer might use: main aisles, central aisles, dry goods, packaged food section, the middle of the store.",
+    "char_start": 10664,
+    "char_end": 11894,
+    "token_count": 208,
+    "entry_header": "ZONE_05 — Main Shelving Area"
+  },
+  {
+    "chunk_id": "semantic_011",
+    "text": "ZONE_06 — Frozen Foods Section\n\nName: Frozen Foods Section\nID: ZONE_06\nLocation: South-centre of the store, in front of (north of) the south wall.\nDescription: The frozen foods section is in the south-centre of the store. It contains two large freezers, Freezer 1 and Freezer 2, placed side by side. Freezer 1\nis to the west of Freezer 2 (and Freezer 2 is to the east of Freezer 1). The freezers sit in front of (north of) Fridge 2 and Fridge 3, which are mounted on the south wall.\nA shopping cart is parked beside the freezers (east side). Freezer 1 contains frozen vegetables, frozen fruit, and frozen pizzas. Freezer 2 contains ice cream, frozen ready\nmeals, and frozen fish and meat.\nAdjacent zones: ZONE_03 (Dairy Fridge, to the west), ZONE_07 (Cold Drinks and Ready Meals Fridges, to the east and behind/south), ZONE_05 (Main Shelving Area, to the north),\nAISLE_07 (South Aisle, to the east).\nSynonyms a customer might use: freezers, frozen section, frozen aisle, ice cream section.",
+    "char_start": 12068,
+    "char_end": 13057,
+    "token_count": 168,
+    "entry_header": "ZONE_06 — Frozen Foods Section"
+  },
+  {
+    "chunk_id": "semantic_012",
+    "text": "ZONE_07 — Cold Drinks and Ready Meals Fridges\n\nName: Cold Drinks and Ready Meals Fridges (Fridge 2 and Fridge 3)\nID: ZONE_07\nLocation: Along the south wall of the store, to the east of Fridge 1.\nDescription: This zone contains Fridge 2 and Fridge 3, both upright fridges mounted along the south wall. In compass terms they are east of Fridge 1. Fridge 2 is\nto the west of Fridge 3. Fridge 2 contains cold drinks: cold water bottles, soft drinks, beer, cold juice, and iced tea. Fridge 3 contains ready meals and deli products:\npre-packaged sandwiches, salads, sliced cold cuts, ham, salami, and ready-to-eat meals.\nAdjacent zones: ZONE_06 (Frozen Foods Section, to the north), ZONE_03 (Dairy Fridge, to the west), AISLE_07 (South Aisle, to the east).\nSynonyms a customer might use: drinks fridge, beer fridge, deli fridge, cold section, sandwich fridge.",
+    "char_start": 13143,
+    "char_end": 13996,
+    "token_count": 142,
+    "entry_header": "ZONE_07 — Cold Drinks and Ready Meals Fridges"
+  },
+  {
+    "chunk_id": "semantic_013",
+    "text": "ZONE_08 — Cashier Area\n\nName: Cashier Area\nID: ZONE_08\nLocation: North-east corner of the store. From the customer's view upon\nentering, this is immediately on the left.\nDescription: The cashier area is in the north-east corner of the store. It consists of a single large cashier desk where customers pay for their goods. The cashier\narea is on the customer's left when entering, but it is not a valid entry point meaning customers can only enter the main store through the fresh produce section (ZONE_02).\nThe cashier serves as the exit: after paying, customers leave through the cashier area towards the entrance/exit door. A TV screen (FEAT_04) is mounted on the east wall just\nto the east of the cashier desk. The barrier queue dividers (FEAT_03) sit to the west of the cashier desk (south of the entrance) and guide customers into the fresh produce section.\nThis is the only checkout point in the store.\nAdjacent zones: ZONE_01 (Entrance Area, to the west where customers leave the store), ZONE_04 (Bakery Section, to the west), ZONE_09 (East Shelving Area, to the south),\nFEAT_03 (Barrier Queue Dividers, to the west), FEAT_04 (TV Screen, to the east).\nSynonyms a customer might use: cashier, checkout, register, pay desk, counter.",
+    "char_start": 14081,
+    "char_end": 15318,
+    "token_count": 205,
+    "entry_header": "ZONE_08 — Cashier Area"
+  },
+  {
+    "chunk_id": "semantic_014",
+    "text": "ZONE_09 — East Shelving Area\n\nName: East Shelving Area\nID: ZONE_09\nLocation: East side of the store, below the cashier area and bakery section.\nDescription: The east shelving area occupies the right (east) side of the store, below the cashier area and bakery section. It contains three horizontal shelf rows:\nShelf A, Shelf B, and Shelf C. All run east to west and are stacked from north to south. Shelf A is northernmost, directly below the cashier area, Shelf B is the middle row\nand Shelf C is southernmost, with the south aisle (AISLE_07) between it and the south wall. A re-supply cart (FEAT_06) is parked at the north end of this area, between\nShelf A and the cashier. Shelf A holds household and cleaning products. Shelf B holds personal care and toiletries. Shelf C holds pet food and pet supplies.\nAdjacent zones: ZONE_08 (Cashier Area, to the north), ZONE_04 (Bakery Section, to the north-west), ZONE_05 (Main Shelving Area, to the west, right from customer view),\nAISLE_07 (South Aisle, to the south, ahead from the customer view).\nSynonyms a customer might use: household section, toiletries, cleaning products, pet supplies.",
+    "char_start": 15405,
+    "char_end": 16542,
+    "token_count": 189,
+    "entry_header": "ZONE_09 — East Shelving Area"
+  },
+  {
+    "chunk_id": "semantic_015",
+    "text": "SECTION 2: AISLES",
+    "char_start": 16628,
+    "char_end": 16645,
+    "token_count": 3,
+    "entry_header": "SECTION 2: AISLES"
+  },
+  {
+    "chunk_id": "semantic_016",
+    "text": "AISLE_01 — West Wall Corridor\n\nName: West Wall Corridor (Aisle 1)\nID: AISLE_01\nDescription: AISLE_01 is the narrow corridor running north to south along the west wall of the store, between the west wall and Shelf 1. A re-supply cart (FEAT_05)\nis parked in this corridor near the northern end. This corridor is primarily used by staff for resupplying but is walkable by customers. It connects the produce\nsection in the north to the dairy fridge in the south-west corner.\nWest side: West wall of the store, right side wall when entering the store from the customer's view.\nEast side: Shelf 1 (beverages: water, juice cartons, soft drinks at room temperature), left side shelf from customer's view.\nConnects to: ZONE_02 (Fresh Produce Section) to the north, ZONE_03 (Dairy Fridge) to the south.\nSynonyms a customer might use: aisle 1, west aisle, the corridor on the right when facing south.",
+    "char_start": 16809,
+    "char_end": 17698,
+    "token_count": 149,
+    "entry_header": "AISLE_01 — West Wall Corridor"
+  },
+  {
+    "chunk_id": "semantic_017",
+    "text": "AISLE_02 — Aisle Between Shelf 1 and Shelf 2\n\nName: Aisle 2 (between Shelf 1 and Shelf 2)\nID: AISLE_02\nDescription: AISLE_02 runs north to south between Shelf 1 and Shelf 2 in the main shelving area. Customers can enter from the north (produce side) or from the south\n(frozen foods side).\nWest side: Shelf 1 (beverages: water, juice cartons, soft drinks at room temperature).\nEast side: Shelf 2 (pasta, rice, and cereals).\nConnects to: ZONE_02 (Fresh Produce Section) to the north, ZONE_06 (Frozen Foods Section) to the south.\nSynonyms a customer might use: aisle 2, second aisle, beverages aisle, pasta aisle.",
+    "char_start": 17783,
+    "char_end": 18393,
+    "token_count": 102,
+    "entry_header": "AISLE_02 — Aisle Between Shelf 1 and Shelf 2"
+  },
+  {
+    "chunk_id": "semantic_018",
+    "text": "AISLE_03 — Aisle Between Shelf 2 and Shelf 3\n\nName: Aisle 3 (between Shelf 2 and Shelf 3)\nID: AISLE_03\nDescription: AISLE_03 runs north to south between Shelf 2 and Shelf 3 in the main shelving area. It is the middle aisle of the four vertical shelf rows.\nWest side: Shelf 2 (pasta, rice, and cereals).\nEast side: Shelf 3 (canned and jarred goods: soups, beans, canned tomatoes, sauces, jam, pickles).\nConnects to: ZONE_02 (Fresh Produce Section) to the north, ZONE_06 (Frozen Foods Section) to the south.\nSynonyms a customer might use: aisle 3, third aisle, middle aisle.",
+    "char_start": 18477,
+    "char_end": 19049,
+    "token_count": 98,
+    "entry_header": "AISLE_03 — Aisle Between Shelf 2 and Shelf 3"
+  },
+  {
+    "chunk_id": "semantic_019",
+    "text": "AISLE_04 — Aisle Between Shelf 3 and Shelf 4\n\nName: Aisle 4 (between Shelf 3 and Shelf 4)\nID: AISLE_04\nDescription: AISLE_04 runs north to south between Shelf 3 and Shelf 4 in the main shelving area. It is the easternmost aisle of the four vertical shelf rows.\nWest side: Shelf 3 (canned and jarred goods).\nEast side: Shelf 4 (snacks: chips, chocolate, biscuits, sweets, nuts).\nConnects to: ZONE_02 (Fresh Produce Section) to the north, ZONE_06 (Frozen Foods Section) to the south.\nSynonyms a customer might use: aisle 4, fourth aisle, snacks aisle.",
+    "char_start": 19132,
+    "char_end": 19681,
+    "token_count": 93,
+    "entry_header": "AISLE_04 — Aisle Between Shelf 3 and Shelf 4"
+  },
+  {
+    "chunk_id": "semantic_020",
+    "text": "AISLE_05 — Aisle Between Shelf A and Shelf B\n\nName: Aisle 5 (between Shelf A and Shelf B)\nID: AISLE_05\nDescription: AISLE_05 runs east to west between Shelf A and Shelf B in the east shelving area. Customers can enter from the west end (from the main shelving area\nor open floor) or from the east end (from the open floor area near the east wall).\nNorth side: Shelf A (household and cleaning products: detergent, dish soap, sponges, paper towels, toilet paper, surface cleaners).\nSouth side: Shelf B (personal care and toiletries: shampoo, toothpaste, deodorant, hand soap, shower gel).\nConnects to: ZONE_05 (Main Shelving Area) to the west, open floor near the east wall to the east.\nSynonyms a customer might use: aisle 5, household aisle, cleaning aisle.",
+    "char_start": 19764,
+    "char_end": 20521,
+    "token_count": 128,
+    "entry_header": "AISLE_05 — Aisle Between Shelf A and Shelf B"
+  },
+  {
+    "chunk_id": "semantic_021",
+    "text": "AISLE_06 — Aisle Between Shelf B and Shelf C\n\nName: Aisle 6 (between Shelf B and Shelf C)\nID: AISLE_06\nDescription: AISLE_06 runs east to west between Shelf B and Shelf C in the east shelving area.\nNorth side: Shelf B (personal care and toiletries).\nSouth side: Shelf C (pet food and pet supplies: dry dog food, dry cat food, canned pet food, pet treats).\nConnects to: ZONE_05 (Main Shelving Area) to the west, open floor near the east wall to the east.\nSynonyms a customer might use: aisle 6, toiletries aisle, pet food aisle.",
+    "char_start": 20605,
+    "char_end": 21132,
+    "token_count": 95,
+    "entry_header": "AISLE_06 — Aisle Between Shelf B and Shelf C"
+  },
+  {
+    "chunk_id": "semantic_022",
+    "text": "AISLE_07 — South Aisle\n\nName: South Aisle (Aisle 7, between Shelf C and the south-wall fridges)\nID: AISLE_07\nDescription: AISLE_07 is the walkable corridor between Shelf C (the southernmost horizontal shelf in the east shelving area) and the south wall of the store. It runs east\nto west and provides customer access to Fridge 2 and Fridge 3, which are mounted against the south wall. The chest freezers (Freezer 1 and Freezer 2) are\nalso accessible from the western part of this aisle.\nNorth side: Shelf C (pet food and pet supplies).\nSouth side: South wall, straight ahead from customers view.\nConnects to: ZONE_06 (Frozen Foods Section) to the west, ZONE_07 (Fridge 2 and Fridge 3) along the south wall.\nSynonyms a customer might use: aisle 7, south aisle, back aisle, the corridor along the back wall.",
+    "char_start": 21215,
+    "char_end": 22020,
+    "token_count": 137,
+    "entry_header": "AISLE_07 — South Aisle"
+  },
+  {
+    "chunk_id": "semantic_023",
+    "text": "SECTION 3: SPATIAL RELATIONS",
+    "char_start": 22105,
+    "char_end": 22133,
+    "token_count": 4,
+    "entry_header": "SECTION 3: SPATIAL RELATIONS"
+  },
+  {
+    "chunk_id": "semantic_024",
+    "text": "All \"left\" and \"right\" in this section are from the customer's view, facing south after entering through the entrance. Compass directions (north, south, east, west) are\nfrom a birds eye view where the entrance is located centre-north wall of the supermarket.",
+    "char_start": 22216,
+    "char_end": 22474,
+    "token_count": 41,
+    "entry_header": "All \"left\" and \"right\" in this section are from the customer's view, facing south after entering through the entrance. Compass directions (north, south, east, west) are"
+  },
+  {
+    "chunk_id": "semantic_025",
+    "text": "Spatial relations for ZONE_01 — Entrance Area\n\nThe Entrance Area (ZONE_01) is in the centre of the north wall. To the right of the entrance (from the customer's view, west in compass) is the Fresh Produce Section (ZONE_02).\nTo the left of the entrance (from the customer's view, east in the compass) is the Cashier Area (ZONE_08), but the cashier area is exit only and cannot be used to enter the store.\nDirectly ahead of the entrance (south) are the barrier queue dividers (FEAT_03), which block straight passage. The basket pile (FEAT_01) is immediately to the right of the entrance\ndoors (west of the entrance). The shopping cart bay (FEAT_02) is immediately to the left of the entrance doors (east of the entrance). ZONE_01 is adjacent to ZONE_02 and ZONE_08,\nbut the only valid path forward into the store is through ZONE_02 (Fresh Produce Section) on the right.",
+    "char_start": 22558,
+    "char_end": 23425,
+    "token_count": 148,
+    "entry_header": "Spatial relations for ZONE_01 — Entrance Area"
+  },
+  {
+    "chunk_id": "semantic_026",
+    "text": "Spatial relations for ZONE_02 — Fresh Produce Section\n\nThe Fresh Produce Section (ZONE_02) is in the north-west corner of the store. From the customer's view upon entering, it is immediately on the right. To the east of ZONE_02\nis the Entrance Area (ZONE_01). To the west of ZONE_02 is the west wall, and AISLE_01 begins south of the section. To the north of ZONE_02 is the \"Fresh Food\" decorated wall.\nTo the south of ZONE_02 is the Main Shelving Area (ZONE_05), entered via AISLE_01, AISLE_02, AISLE_03, or AISLE_04. ZONE_02 is adjacent to ZONE_01, ZONE_05, AISLE_01, AISLE_02,\nAISLE_03, and AISLE_04.",
+    "char_start": 23512,
+    "char_end": 24115,
+    "token_count": 99,
+    "entry_header": "Spatial relations for ZONE_02 — Fresh Produce Section"
+  },
+  {
+    "chunk_id": "semantic_027",
+    "text": "Spatial relations for ZONE_03 — Dairy Fridge\n\nThe Dairy Fridge (ZONE_03, Fridge 1) is in the south-west corner of the store, against the west wall. To the east of the Dairy Fridge is the Frozen Foods Section (ZONE_06).\nTo the north of the Dairy Fridge is AISLE_01 (West Wall Corridor) and the Main Shelving Area (ZONE_05). To the west of the Dairy Fridge is the west wall.\nFridge 1 is on the west wall; Fridge 2 and Fridge 3 are on the south wall. They are in the same south-west part of the store but on different walls. ZONE_03 is adjacent to\nZONE_05, ZONE_06, ZONE_07, AISLE_01, AISLE_02, AISLE_03, and AISLE_04.",
+    "char_start": 24201,
+    "char_end": 24816,
+    "token_count": 110,
+    "entry_header": "Spatial relations for ZONE_03 — Dairy Fridge"
+  },
+  {
+    "chunk_id": "semantic_028",
+    "text": "Spatial relations for ZONE_04 — Bakery Section\n\nThe Bakery Section (ZONE_04) is in the centre-north area of the store, just south of the barrier queue dividers (FEAT_03). From the customer's view, it is to the right\nof the cashier desk; in compass terms, it sits west of the cashier. To the east of ZONE_04 is the Cashier Area (ZONE_08), with open floor space between them. To the west\nof ZONE_04 is open floor space and beyond that the Main Shelving Area (ZONE_05) and the Fresh Produce Section (ZONE_02). To the north of ZONE_04 are the barrier dividers\n(FEAT_03) and beyond those the Entrance Area (ZONE_01), but the barriers block direct access. To the south of ZONE_04 is the East Shelving Area (ZONE_09).\nZONE_04 is adjacent to ZONE_05, ZONE_08, ZONE_09, and FEAT_03.",
+    "char_start": 24902,
+    "char_end": 25675,
+    "token_count": 131,
+    "entry_header": "Spatial relations for ZONE_04 — Bakery Section"
+  },
+  {
+    "chunk_id": "semantic_029",
+    "text": "Spatial relations for ZONE_05 — Main Shelving Area\n\nThe Main Shelving Area (ZONE_05) occupies the centre-west of the store. To the north of ZONE_05 is the Fresh Produce Section (ZONE_02), and to the north-east\nis the Entrance Area (ZONE_01). To the west of ZONE_05 is AISLE_01 (West Wall Corridor) and the west wall. To the east of ZONE_05 is the East Shelving Area (ZONE_09).\nTo the south of ZONE_05 is the Frozen Foods Section (ZONE_06). ZONE_05 contains Shelf 1 (westernmost, beverages), Shelf 2 (pasta, rice, cereals),\nShelf 3 (canned and jarred goods), and Shelf 4 (easternmost, snacks and confectionery), separated by AISLE_02, AISLE_03, and AISLE_04.\nZONE_05 is adjacent to ZONE_02, ZONE_06, ZONE_09, and AISLE_01.",
+    "char_start": 25761,
+    "char_end": 26482,
+    "token_count": 114,
+    "entry_header": "Spatial relations for ZONE_05 — Main Shelving Area"
+  },
+  {
+    "chunk_id": "semantic_030",
+    "text": "Spatial relations for ZONE_06 — Frozen Foods Section\n\nThe Frozen Foods Section (ZONE_06) is in the south-centre of the store. To the north of ZONE_06 is the Main Shelving Area (ZONE_05). To the west of ZONE_06 is the\nDairy Fridge (ZONE_03, Fridge 1). To the east of ZONE_06 is AISLE_07 (South Aisle) and beyond that Shelf C (part of ZONE_09). To the south of ZONE_06, against the\nsouth wall, are Fridge 2 and Fridge 3 (ZONE_07). Freezer 1 is to the west of Freezer 2.\nZONE_06 is adjacent to ZONE_03, ZONE_07, ZONE_05, and AISLE_07.",
+    "char_start": 26569,
+    "char_end": 27100,
+    "token_count": 94,
+    "entry_header": "Spatial relations for ZONE_06 — Frozen Foods Section"
+  },
+  {
+    "chunk_id": "semantic_031",
+    "text": "Spatial relations for ZONE_07 — Cold Drinks and Ready Meals Fridges\n\nFridge 2 and Fridge 3 (ZONE_07) are along the south wall of the store. To the north of Fridge 2 and Fridge 3 is the Frozen Foods Section (ZONE_06), which contains\nboth Freezer 1 and Freezer 2. Fridge 2 is to the west of Fridge 3 along the south wall.\nZONE_07 is adjacent to ZONE_06, ZONE_03, and AISLE_07.",
+    "char_start": 27186,
+    "char_end": 27560,
+    "token_count": 69,
+    "entry_header": "Spatial relations for ZONE_07 — Cold Drinks and Ready Meals Fridges"
+  },
+  {
+    "chunk_id": "semantic_032",
+    "text": "Spatial relations for ZONE_08 — Cashier Area\n\nThe Cashier Area (ZONE_08) is in the north-east corner of the store. To the north-west of ZONE_08 is the Entrance Area (ZONE_01) where customers exit the store through this\ndirection after paying. To the west of ZONE_08 is the Bakery Section (ZONE_04), with open floor space between them. To the south of ZONE_08 is the East Shelving Area (ZONE_09).\nTo the east of ZONE_08 is the east wall, with the TV screen (FEAT_04). The barrier queue dividers (FEAT_03) are to the west of the cashier desk and direct customers towards the\nproduce section upon entering.\nZONE_08 is adjacent to ZONE_01, ZONE_04, ZONE_09, FEAT_03, and FEAT_04.",
+    "char_start": 27645,
+    "char_end": 28320,
+    "token_count": 112,
+    "entry_header": "Spatial relations for ZONE_08 — Cashier Area"
+  },
+  {
+    "chunk_id": "semantic_033",
+    "text": "Spatial relations for ZONE_09 — East Shelving Area\n\nThe East Shelving Area (ZONE_09) is on the east side of the store, below the cashier area and bakery section. To the north of ZONE_09 is the Cashier Area (ZONE_08)\nand the Bakery Section (ZONE_04). To the west of ZONE_09 is the Main Shelving Area (ZONE_05). To the east of ZONE_09 is the open floor space and the east wall.\nTo the south of ZONE_09 is AISLE_07 (South Aisle). ZONE_09 contains Shelf A (northernmost, household and cleaning products), Shelf B (middle, personal care and toiletries),\nand Shelf C (southernmost, pet supplies), separated by AISLE_05 and AISLE_06.\nZONE_09 is adjacent to ZONE_08, ZONE_05, ZONE_06, ZONE_07, and AISLE_07.",
+    "char_start": 28407,
+    "char_end": 29106,
+    "token_count": 114,
+    "entry_header": "Spatial relations for ZONE_09 — East Shelving Area"
+  },
+  {
+    "chunk_id": "semantic_034",
+    "text": "SECTION 4: NAVIGATION INSTRUCTIONS",
+    "char_start": 29193,
+    "char_end": 29227,
+    "token_count": 4,
+    "entry_header": "SECTION 4: NAVIGATION INSTRUCTIONS"
+  },
+  {
+    "chunk_id": "semantic_035",
+    "text": "Instructions are written as the VH would say them to a customer. \"Left\" and \"right\" are from the customer's view, assuming they are facing the direction of travel.",
+    "char_start": 29310,
+    "char_end": 29473,
+    "token_count": 28,
+    "entry_header": "Instructions are written as the VH would say them to a customer. \"Left\" and \"right\" are from the customer's view, assuming they are facing the direction of travel."
+  },
+  {
+    "chunk_id": "semantic_036",
+    "text": "ROUTE_01 — From Entrance (ZONE_01) to Fresh Produce Section (ZONE_02)\n\nStart: ZONE_01 — Entrance Area\nDestination: ZONE_02 — Fresh Produce Section\nInstructions: From the entrance, turn right. The fresh produce section is immediately on your right in the north-west corner of the store. You will see the fruit\nand vegetable display tables under the \"Fresh Food\" wall.\nNote: The barriers ahead block direct passage south, so the produce section is the route into the rest of the store.\nLandmarks: \"Fresh Food\" wall, vegetable and fruit display tables.",
+    "char_start": 29556,
+    "char_end": 30105,
+    "token_count": 87,
+    "entry_header": "ROUTE_01 — From Entrance (ZONE_01) to Fresh Produce Section (ZONE_02)"
+  },
+  {
+    "chunk_id": "semantic_037",
+    "text": "ROUTE_02 — From Entrance (ZONE_01) to Dairy Fridge (ZONE_03)\n\nStart: ZONE_01 — Entrance Area\nDestination: ZONE_03 — Dairy Fridge (Fridge 1)\nInstructions: From the entrance, turn right into the produce section. Walk south along the west wall through AISLE_01 (the west wall corridor), passing the re-supply cart.\nContinue south all the way to the south-west corner. Fridge 1 is the upright fridge in the south-west corner against the west wall.\nLandmarks: Produce displays, west wall, re-supply cart, south-west corner.",
+    "char_start": 30189,
+    "char_end": 30707,
+    "token_count": 79,
+    "entry_header": "ROUTE_02 — From Entrance (ZONE_01) to Dairy Fridge (ZONE_03)"
+  },
+  {
+    "chunk_id": "semantic_038",
+    "text": "ROUTE_03 — From Entrance (ZONE_01) to Bakery Section (ZONE_04)\n\nStart: ZONE_01 — Entrance Area\nDestination: ZONE_04 — Bakery Section\nInstructions: The bakery section is just south of the entrance, but the barriers block direct passage. From the entrance, turn right into the produce section, then walk south\n(straight) through any aisle of the main shelving area, and then walk east. The bakery shelves are in the centre-north area, just south of the barriers and west of the cashier desk.\nLandmarks: Produce section, main shelving aisles, barrier queue dividers, two bakery shelves.",
+    "char_start": 30791,
+    "char_end": 31374,
+    "token_count": 91,
+    "entry_header": "ROUTE_03 — From Entrance (ZONE_01) to Bakery Section (ZONE_04)"
+  },
+  {
+    "chunk_id": "semantic_039",
+    "text": "ROUTE_04 — From Entrance (ZONE_01) to Main Shelving Area (ZONE_05)\n\nStart: ZONE_01 — Entrance Area\nDestination: ZONE_05 — Main Shelving Area\nInstructions: From the entrance, turn right into the produce section. Walk south through the produce section. The four vertical shelf rows of the main shelving area are\ndirectly ahead, accessible via AISLE_01, AISLE_02, AISLE_03, or AISLE_04.\nLandmarks: Produce displays, four parallel shelf rows.",
+    "char_start": 31458,
+    "char_end": 31896,
+    "token_count": 64,
+    "entry_header": "ROUTE_04 — From Entrance (ZONE_01) to Main Shelving Area (ZONE_05)"
+  },
+  {
+    "chunk_id": "semantic_040",
+    "text": "ROUTE_05 — From Entrance (ZONE_01) to Frozen Foods Section (ZONE_06)\n\nStart: ZONE_01 — Entrance Area\nDestination: ZONE_06 — Frozen Foods Section\nInstructions: From the entrance, turn right into the produce section, then walk south through any aisle in the main shelving area. Continue all the way to the back of the store.\nThe two chest freezers are at the south end in the centre.\nLandmarks: Produce displays, four shelf rows, chest freezers.",
+    "char_start": 31980,
+    "char_end": 32423,
+    "token_count": 72,
+    "entry_header": "ROUTE_05 — From Entrance (ZONE_01) to Frozen Foods Section (ZONE_06)"
+  },
+  {
+    "chunk_id": "semantic_041",
+    "text": "ROUTE_06 — From Entrance (ZONE_01) to Fridge 2 or Fridge 3 (ZONE_07)\n\nStart: ZONE_01 — Entrance Area\nDestination: ZONE_07 — Fridge 2 or Fridge 3\nInstructions: From the entrance, turn right into the produce section. Walk south through any aisle of the main shelving area. Continue south past the freezers and into\nZONE_07 (Fridge 2 and Fridge 3). Fridge 2 and Fridge 3 are along the south wall. Fridge 2 is to the west, Fridge 3 is to the east (Fridge 3 is left, Fridge 2 is right,\nfrom customer view in the entrance, looking south).\nLandmarks: Produce, main shelving aisles, freezers, south aisle, south wall.",
+    "char_start": 32507,
+    "char_end": 33116,
+    "token_count": 106,
+    "entry_header": "ROUTE_06 — From Entrance (ZONE_01) to Fridge 2 or Fridge 3 (ZONE_07)"
+  },
+  {
+    "chunk_id": "semantic_042",
+    "text": "ROUTE_07 — From Entrance (ZONE_01) to Cashier Area (ZONE_08)\n\nStart: ZONE_01 — Entrance Area\nDestination: ZONE_08 — Cashier Area\nInstructions: The cashier area is immediately to the left of the entrance in the north-east corner. However, the cashier is exit only and is not used to enter the store.\nTo shop, turn right from the entrance into the produce section instead.\nLandmarks: Cashier desk, TV screen on the east wall.",
+    "char_start": 33201,
+    "char_end": 33624,
+    "token_count": 70,
+    "entry_header": "ROUTE_07 — From Entrance (ZONE_01) to Cashier Area (ZONE_08)"
+  },
+  {
+    "chunk_id": "semantic_043",
+    "text": "ROUTE_08 — From Entrance (ZONE_01) to East Shelving Area (ZONE_09)\n\nStart: ZONE_01 — Entrance Area\nDestination: ZONE_09 — East Shelving Area\nInstructions: The east shelving area is south of the cashier but cannot be reached directly from the entrance because of the barriers. From the entrance, turn right into\nthe produce section, walk south through the main shelving area, then walk east past Shelf 4. The three horizontal shelf rows of the east shelving area are on the east side\nof the store.\nLandmarks: Produce, main shelving aisles, Shelf 4, east shelving rows.",
+    "char_start": 33708,
+    "char_end": 34275,
+    "token_count": 93,
+    "entry_header": "ROUTE_08 — From Entrance (ZONE_01) to East Shelving Area (ZONE_09)"
+  },
+  {
+    "chunk_id": "semantic_044",
+    "text": "ROUTE_09 — From Fresh Produce Section (ZONE_02) to Cashier (ZONE_08)\n\nStart: ZONE_02 — Fresh Produce Section\nDestination: ZONE_08 — Cashier Area\nInstructions: From the Fresh Produce Section, walk a short way south (straight) through any aisle of the main shelving area, and then walk east. The cashier desk is in the\nnorth-east corner. To exit go west into the entrance past the cashier.\nLandmarks: South aisle, east shelving rows, cashier desk.",
+    "char_start": 34360,
+    "char_end": 34805,
+    "token_count": 71,
+    "entry_header": "ROUTE_09 — From Fresh Produce Section (ZONE_02) to Cashier (ZONE_08)"
+  },
+  {
+    "chunk_id": "semantic_045",
+    "text": "ROUTE_10 — From Dairy Fridge (Fridge 1) (ZONE_03) to Cashier (ZONE_08)\n\nStart: ZONE_03 — Dairy Fridge, Fridge 1\nDestination: ZONE_08 — Cashier Area\nInstructions: From the Dairy fridge, located south-west, walk north east past the freezers, and in between the Main Shelving Area and the East Shelving area's open floor.\nThe cashier desk is in the north-east corner. To exit go west into the entrance past the cashier.\nLandmarks: South aisle, east shelving rows, cashier desk.",
+    "char_start": 34889,
+    "char_end": 35363,
+    "token_count": 76,
+    "entry_header": "ROUTE_10 — From Dairy Fridge (Fridge 1) (ZONE_03) to Cashier (ZONE_08)"
+  },
+  {
+    "chunk_id": "semantic_046",
+    "text": "ROUTE_11 — From Bakery Section (ZONE_04) to Cashier Area (ZONE_08)\n\nStart: ZONE_04 — Bakery Section\nDestination: ZONE_08 — Cashier Area\nInstructions: From the bakery shelves, walk east. The cashier desk is in the north-east corner, just past the open floor space. To exit go west into the entrance past the cashier.\nLandmarks: Open floor, cashier desk.",
+    "char_start": 35447,
+    "char_end": 35799,
+    "token_count": 56,
+    "entry_header": "ROUTE_11 — From Bakery Section (ZONE_04) to Cashier Area (ZONE_08)"
+  },
+  {
+    "chunk_id": "semantic_047",
+    "text": "ROUTE_12 — From Main Shelving Area (ZONE_05) to Cashier Area (ZONE_08)\n\nStart: ZONE_05 — Main Shelving Area\nDestination: ZONE_08 — Cashier Area\nInstructions: Walk east towards the north-east of the store. The cashier desk is in the north-east corner.\nTo exit go west into the entrance past the cashier.\nLandmarks: Open floor, cashier desk.",
+    "char_start": 35882,
+    "char_end": 36221,
+    "token_count": 54,
+    "entry_header": "ROUTE_12 — From Main Shelving Area (ZONE_05) to Cashier Area (ZONE_08)"
+  },
+  {
+    "chunk_id": "semantic_048",
+    "text": "ROUTE_13 — From Frozen Foods (ZONE_06) to Cashier Area (ZONE_08)\n\nStart: ZONE_06 — Frozen Foods Section\nDestination: ZONE_08 — Cashier Area\nInstructions: From the chest freezers, walk east. At the open floor between Main Shelving Area and East Shelving Area, walk north through the open floor.\nThe cashier desk is in the north-east corner. To exit go west into the entrance past the cashier.\nLandmarks: South aisle, east shelving rows, cashier desk.",
+    "char_start": 36305,
+    "char_end": 36754,
+    "token_count": 72,
+    "entry_header": "ROUTE_13 — From Frozen Foods (ZONE_06) to Cashier Area (ZONE_08)"
+  },
+  {
+    "chunk_id": "semantic_049",
+    "text": "ROUTE_14 — From Fridge 2 or Fridge 3 (ZONE_07) to Cashier (ZONE_08)\n\nStart: ZONE_07 — Fridge 2 or Fridge 3\nDestination: ZONE_08 — Cashier Area\nInstructions: From Fridge 2 or Fridge 3 along the south wall, walk north-east through the open area between ZONE_05 (Main Shelving Area) and ZONE_09 (East Shelving Area)\nuntil you reach the bakery section, then walk east into the cashier. The cashier desk is in the north-east corner. To exit go west into the entrance past the cashier.\nLandmarks: South aisle, east shelving rows, cashier desk.",
+    "char_start": 36838,
+    "char_end": 37375,
+    "token_count": 90,
+    "entry_header": "ROUTE_14 — From Fridge 2 or Fridge 3 (ZONE_07) to Cashier (ZONE_08)"
+  },
+  {
+    "chunk_id": "semantic_050",
+    "text": "ROUTE_15 — From East Shelving Area (ZONE_09) to Cashier (ZONE_08)\n\nStart: ZONE_09 — East Shelving Area\nDestination: ZONE_08 — Cashier Area\nInstructions: From the east shelving area, walk north (opposite way of the initial customers view at the entrance) past Shelf A and the re-supply cart. The cashier desk\nis in the north-east corner, directly above the east shelving. To exit go west into the entrance past the cashier.\nLandmarks: Shelf A, re-supply cart, cashier desk.",
+    "char_start": 37459,
+    "char_end": 37931,
+    "token_count": 76,
+    "entry_header": "ROUTE_15 — From East Shelving Area (ZONE_09) to Cashier (ZONE_08)"
+  },
+  {
+    "chunk_id": "semantic_051",
+    "text": "SECTION 5: QUICK PRODUCT TO LOCATION INDEX",
+    "char_start": 38015,
+    "char_end": 38057,
+    "token_count": 7,
+    "entry_header": "SECTION 5: QUICK PRODUCT TO LOCATION INDEX"
+  },
+  {
+    "chunk_id": "semantic_052",
+    "text": "This section provides straight answers for every product available in the store. Use this for direct \"Where is X?\" questions.",
+    "char_start": 38140,
+    "char_end": 38265,
+    "token_count": 20,
+    "entry_header": "This section provides straight answers for every product available in the store. Use this for direct \"Where is X?\" questions."
+  },
+  {
+    "chunk_id": "semantic_053",
+    "text": "Apples — Fresh Produce Section (ZONE_02), display tables.\nBananas — Fresh Produce Section (ZONE_02), display tables.\nOranges — Fresh Produce Section (ZONE_02), display tables.\nGrapes — Fresh Produce Section (ZONE_02), display tables.\nLemons — Fresh Produce Section (ZONE_02), display tables.\nPears — Fresh Produce Section (ZONE_02), display tables.\nTomatoes (fresh) — Fresh Produce Section (ZONE_02), display tables.\nLettuce — Fresh Produce Section (ZONE_02), display tables.\nPeppers — Fresh Produce Section (ZONE_02), display tables.\nOnions — Fresh Produce Section (ZONE_02), display tables.\nPotatoes — Fresh Produce Section (ZONE_02), display tables.\nCarrots — Fresh Produce Section (ZONE_02), display tables.\nBread (fresh) — Bakery Section (ZONE_04), bakery shelves.\nBaguettes — Bakery Section (ZONE_04), bakery shelves.\nCroissants — Bakery Section (ZONE_04), bakery shelves.\nPastries — Bakery Section (ZONE_04), bakery shelves.\nMuffins — Bakery Section (ZONE_04), bakery shelves.\nBread rolls — Bakery Section (ZONE_04), bakery shelves.\nMilk — Fridge 1 / Dairy Fridge (ZONE_03), south-west corner.\nCheese — Fridge 1 / Dairy Fridge (ZONE_03), south-west corner.\nYoghurt — Fridge 1 / Dairy Fridge (ZONE_03), south-west corner.\nButter — Fridge 1 / Dairy Fridge (ZONE_03), south-west corner.\nEggs — Fridge 1 / Dairy Fridge (ZONE_03), south-west corner.\nCream — Fridge 1 / Dairy Fridge (ZONE_03), south-west corner.\nBottled water (room temperature) — Shelf 1 (ZONE_05), beverages.\nJuice cartons (room temperature) — Shelf 1 (ZONE_05), beverages.\nSoft drinks (room temperature) — Shelf 1 (ZONE_05), beverages.\nCold water — Fridge 2 (ZONE_07), cold drinks fridge.\nBeer — Fridge 2 (ZONE_07), cold drinks fridge.\nIced tea — Fridge 2 (ZONE_07), cold drinks fridge.\nCold juice — Fridge 2 (ZONE_07), cold drinks fridge.\nCold soft drinks — Fridge 2 (ZONE_07), cold drinks fridge.\nSandwiches (cold) — Fridge 3 (ZONE_07), ready meals fridge.\nSalads (cold) — Fridge 3 (ZONE_07), ready meals fridge.\nCold cuts — Fridge 3 (ZONE_07), ready meals fridge.\nHam — Fridge 3 (ZONE_07), ready meals fridge.\nSalami — Fridge 3 (ZONE_07), ready meals fridge.\nReady meals (cold) — Fridge 3 (ZONE_07), ready meals fridge.\nPasta (dried) — Shelf 2 (ZONE_05), pasta-rice-cereals.\nRice — Shelf 2 (ZONE_05), pasta-rice-cereals.\nCereals — Shelf 2 (ZONE_05), pasta-rice-cereals.\nOats — Shelf 2 (ZONE_05), pasta-rice-cereals.\nNoodles — Shelf 2 (ZONE_05), pasta-rice-cereals.\nCanned soup — Shelf 3 (ZONE_05), canned and jarred goods.\nCanned beans — Shelf 3 (ZONE_05), canned and jarred goods.\nCanned tomatoes — Shelf 3 (ZONE_05), canned and jarred goods.\nPasta sauce (jarred) — Shelf 3 (ZONE_05), canned and jarred goods.\nJam — Shelf 3 (ZONE_05), canned and jarred goods.\nPickles — Shelf 3 (ZONE_05), canned and jarred goods.\nChips / crisps — Shelf 4 (ZONE_05), snacks and confectionery.\nChocolate — Shelf 4 (ZONE_05), snacks and confectionery.\nBiscuits / cookies — Shelf 4 (ZONE_05), snacks and confectionery.\nSweets / candy — Shelf 4 (ZONE_05), snacks and confectionery.\nNuts — Shelf 4 (ZONE_05), snacks and confectionery.\nLaundry detergent — Shelf A (ZONE_09), household and cleaning.\nDish soap — Shelf A (ZONE_09), household and cleaning.\nSponges — Shelf A (ZONE_09), household and cleaning.\nPaper towels — Shelf A (ZONE_09), household and cleaning.",
+    "char_start": 38267,
+    "char_end": 41583,
+    "token_count": 497,
+    "entry_header": "Apples — Fresh Produce Section (ZONE_02), display tables."
+  },
+  {
+    "chunk_id": "semantic_054",
+    "text": "Toilet paper — Shelf A (ZONE_09), household and cleaning.\nSurface cleaner — Shelf A (ZONE_09), household and cleaning.\nShampoo — Shelf B (ZONE_09), personal care and toiletries.\nToothpaste — Shelf B (ZONE_09), personal care and toiletries.\nDeodorant — Shelf B (ZONE_09), personal care and toiletries.\nHand soap — Shelf B (ZONE_09), personal care and toiletries.\nShower gel — Shelf B (ZONE_09), personal care and toiletries.\nDry dog food — Shelf C (ZONE_09), pet food and pet supplies.\nDry cat food — Shelf C (ZONE_09), pet food and pet supplies.\nCanned pet food — Shelf C (ZONE_09), pet food and pet supplies.\nPet treats — Shelf C (ZONE_09), pet food and pet supplies.\nFrozen vegetables — Freezer 1 (ZONE_06), south-centre.\nFrozen fruit — Freezer 1 (ZONE_06), south-centre.\nFrozen pizza — Freezer 1 (ZONE_06), south-centre.\nIce cream — Freezer 2 (ZONE_06), south-centre.\nFrozen ready meals — Freezer 2 (ZONE_06), south-centre.\nFrozen fish — Freezer 2 (ZONE_06), south-centre.\nFrozen meat — Freezer 2 (ZONE_06), south-centre.",
+    "char_start": 41584,
+    "char_end": 42608,
+    "token_count": 162,
+    "entry_header": "Toilet paper — Shelf A (ZONE_09), household and cleaning."
+  },
+  {
+    "chunk_id": "semantic_055",
+    "text": "SECTION 6: PRODUCT GROUPS WITH FIXED LOCATIONS",
+    "char_start": 42691,
+    "char_end": 42737,
+    "token_count": 7,
+    "entry_header": "SECTION 6: PRODUCT GROUPS WITH FIXED LOCATIONS"
+  },
+  {
+    "chunk_id": "semantic_056",
+    "text": "This section gives full entries for each product group. These are the canonical sources that ground truth answers should reference for the QA dataset.",
+    "char_start": 42820,
+    "char_end": 42970,
+    "token_count": 24,
+    "entry_header": "This section gives full entries for each product group. These are the canonical sources that ground truth answers should reference for the QA dataset."
+  },
+  {
+    "chunk_id": "semantic_057",
+    "text": "ITEM_01 — Fresh Fruit\n\nName: Fresh Fruit\nID: ITEM_01\nLocation: Fresh fruit is in the Fresh Produce Section (ZONE_02), in the north-west corner of the store, on the customer's right when entering, on the open display tables.\nNotes: Fresh fruit includes apples, bananas, oranges, grapes, lemons, and pears.\nThis is fresh fruit. Frozen fruit is in Freezer 1 (ZONE_06).",
+    "char_start": 43053,
+    "char_end": 43418,
+    "token_count": 59,
+    "entry_header": "ITEM_01 — Fresh Fruit"
+  },
+  {
+    "chunk_id": "semantic_058",
+    "text": "ITEM_02 — Fresh Vegetables\n\nName: Fresh Vegetables\nID: ITEM_02\nLocation: Fresh vegetables are in the Fresh Produce Section (ZONE_02), in the north-west corner of the store, on the customer's right when entering, on the open display tables.\nNotes: Fresh vegetables include tomatoes, lettuce, peppers, onions, potatoes, and carrots.\nThese are fresh vegetables. Frozen vegetables are in Freezer 1 (ZONE_06) at the back of the store.",
+    "char_start": 43502,
+    "char_end": 43931,
+    "token_count": 65,
+    "entry_header": "ITEM_02 — Fresh Vegetables"
+  },
+  {
+    "chunk_id": "semantic_059",
+    "text": "ITEM_03 — Fresh Bread and Pastries\n\nName: Fresh Bread and Pastries\nID: ITEM_03\nLocation: Fresh bread and pastries are in the Bakery Section (ZONE_04), on the two bakery shelves in the centre-north area, just south of the barrier dividers (FEAT_03).\nNotes: Items include loaves of bread, baguettes, croissants, pastries, muffins, and bread rolls.\nThese are freshly baked items. The store does not sell packaged or sliced bread on the main shelves, all bread is in the bakery.",
+    "char_start": 44015,
+    "char_end": 44489,
+    "token_count": 77,
+    "entry_header": "ITEM_03 — Fresh Bread and Pastries"
+  },
+  {
+    "chunk_id": "semantic_060",
+    "text": "ITEM_04 — Dairy Products\n\nName: Dairy Products\nID: ITEM_04\nLocation: Dairy products are in the Dairy Fridge (ZONE_03, Fridge 1), in the south-west corner against the west wall.\nNotes: Dairy products include milk, cheese, yoghurt, butter, eggs, and cream.\nEggs are stored in the dairy fridge despite not being a dairy product.",
+    "char_start": 44573,
+    "char_end": 44898,
+    "token_count": 52,
+    "entry_header": "ITEM_04 — Dairy Products"
+  },
+  {
+    "chunk_id": "semantic_061",
+    "text": "ITEM_05 — Cold Drinks\n\nName: Cold Drinks\nID: ITEM_05\nLocation: Cold drinks are in Fridge 2 (ZONE_07), along the south wall in between the freezers (ZONE_06) and the south wall.\nNotes: Cold drinks include cold water bottles, soft drinks, beer, cold juice, and iced tea.\nRoom-temperature versions of these drinks (water, juice, soft drinks) are on Shelf 1 in the Main Shelving Area (ZONE_05).",
+    "char_start": 44982,
+    "char_end": 45372,
+    "token_count": 64,
+    "entry_header": "ITEM_05 — Cold Drinks"
+  },
+  {
+    "chunk_id": "semantic_062",
+    "text": "ITEM_06 — Ready Meals and Deli Products\n\nName: Ready Meals and Deli Products\nID: ITEM_06\nLocation: Ready meals and deli products are in Fridge 3 (ZONE_07), along the south wall to the east of Fridge 2.\nNotes: Items include pre-packaged sandwiches, salads, sliced cold cuts, ham, salami, and ready-to-eat meals.\nFrozen ready meals are in Freezer 2 (ZONE_06).",
+    "char_start": 45456,
+    "char_end": 45813,
+    "token_count": 58,
+    "entry_header": "ITEM_06 — Ready Meals and Deli Products"
+  },
+  {
+    "chunk_id": "semantic_063",
+    "text": "ITEM_07 — Frozen Vegetables\n\nName: Frozen Vegetables\nID: ITEM_07\nLocation: Frozen vegetables are in Freezer 1 (ZONE_06), in the south-centre of the store.\nNotes: Fresh vegetables are sold separately in the Fresh Produce Section (ZONE_02) near the entrance.",
+    "char_start": 45897,
+    "char_end": 46153,
+    "token_count": 38,
+    "entry_header": "ITEM_07 — Frozen Vegetables"
+  },
+  {
+    "chunk_id": "semantic_064",
+    "text": "ITEM_08 — Frozen Fruit\n\nName: Frozen Fruit\nID: ITEM_08\nLocation: Frozen fruit is in Freezer 1 (ZONE_06), in the south-centre of the store.\nNotes: Fresh fruit is sold separately in the Fresh Produce Section (ZONE_02) north of the freezers past Main Shelving Area (ZONE_05).",
+    "char_start": 46236,
+    "char_end": 46508,
+    "token_count": 44,
+    "entry_header": "ITEM_08 — Frozen Fruit"
+  },
+  {
+    "chunk_id": "semantic_065",
+    "text": "ITEM_09 — Frozen Pizza\n\nName: Frozen Pizza\nID: ITEM_09\nLocation: Frozen pizza is in Freezer 1 (ZONE_06), in the south-centre of the store.\nNotes: The store does not have a fresh pizza counter.",
+    "char_start": 46591,
+    "char_end": 46783,
+    "token_count": 33,
+    "entry_header": "ITEM_09 — Frozen Pizza"
+  },
+  {
+    "chunk_id": "semantic_066",
+    "text": "ITEM_10 — Ice Cream\n\nName: Ice Cream\nID: ITEM_10\nLocation: Ice cream is in Freezer 2 (ZONE_06), to the east of Freezer 1.\nNotes: None.",
+    "char_start": 46866,
+    "char_end": 47000,
+    "token_count": 25,
+    "entry_header": "ITEM_10 — Ice Cream"
+  },
+  {
+    "chunk_id": "semantic_067",
+    "text": "ITEM_11 — Frozen Ready Meals\n\nName: Frozen Ready Meals\nID: ITEM_11\nLocation: Frozen ready meals are in Freezer 2 (ZONE_06), in the south-centre of the store.\nNotes: Cold (non-frozen) ready meals are in Fridge 3 (ZONE_07) south of the freezers.",
+    "char_start": 47083,
+    "char_end": 47326,
+    "token_count": 40,
+    "entry_header": "ITEM_11 — Frozen Ready Meals"
+  },
+  {
+    "chunk_id": "semantic_068",
+    "text": "ITEM_12 — Frozen Fish and Meat\n\nName: Frozen Fish and Meat\nID: ITEM_12\nLocation: Frozen fish and meat are in Freezer 2 (ZONE_06).\nNotes: The store does not have a fresh fish or fresh meat counter. All fish and meat in this store is frozen.",
+    "char_start": 47409,
+    "char_end": 47648,
+    "token_count": 45,
+    "entry_header": "ITEM_12 — Frozen Fish and Meat"
+  },
+  {
+    "chunk_id": "semantic_069",
+    "text": "ITEM_13 — Beverages (Room Temperature)\n\nName: Beverages (Room Temperature)\nID: ITEM_13\nLocation: Room-temperature beverages are on Shelf 1 in the Main Shelving Area (ZONE_05). Shelf 1 is the westernmost vertical shelf row, accessed via AISLE_01 or AISLE_02.\nNotes: This shelf holds room temperature bottled water, juice cartons, and soft drinks. Cold versions of these drinks are in Fridge 2 (ZONE_07).",
+    "char_start": 47731,
+    "char_end": 48133,
+    "token_count": 60,
+    "entry_header": "ITEM_13 — Beverages (Room Temperature)"
+  },
+  {
+    "chunk_id": "semantic_070",
+    "text": "ITEM_14 — Pasta, Rice, and Cereals\n\nName: Pasta, Rice, and Cereals\nID: ITEM_14\nLocation: Pasta, rice, and cereals are on Shelf 2 in the Main Shelving Area (ZONE_05). Shelf 2 is the second vertical shelf from the west, accessed via AISLE_02 or AISLE_03.\nNotes: Items include dried pasta, rice, breakfast cereals, oats, and noodles.",
+    "char_start": 48216,
+    "char_end": 48546,
+    "token_count": 54,
+    "entry_header": "ITEM_14 — Pasta, Rice, and Cereals"
+  },
+  {
+    "chunk_id": "semantic_071",
+    "text": "ITEM_15 — Canned and Jarred Goods\n\nName: Canned and Jarred Goods\nID: ITEM_15\nLocation: Canned and jarred goods are on Shelf 3 in the Main Shelving Area (ZONE_05). Shelf 3 is the third vertical shelf from the west, accessed via AISLE_03 or AISLE_04.\nNotes: Items include canned soups, beans, canned tomatoes, pasta sauces in jars, jam, and pickles. Canned tomatoes here are different from fresh tomatoes in ZONE_02.",
+    "char_start": 48629,
+    "char_end": 49043,
+    "token_count": 68,
+    "entry_header": "ITEM_15 — Canned and Jarred Goods"
+  },
+  {
+    "chunk_id": "semantic_072",
+    "text": "ITEM_16 — Snacks and Confectionery\n\nName: Snacks and Confectionery\nID: ITEM_16\nLocation: Snacks and confectionery are on Shelf 4 in the Main Shelving Area (ZONE_05). Shelf 4 is the easternmost vertical shelf, accessed via AISLE_04 or the open floor\nbetween the main shelving area and the east shelving area.\nNotes: Items include potato chips (also called crisps), chocolate, cookies/biscuits, sweets/candy, and nuts.",
+    "char_start": 49127,
+    "char_end": 49543,
+    "token_count": 62,
+    "entry_header": "ITEM_16 — Snacks and Confectionery"
+  },
+  {
+    "chunk_id": "semantic_073",
+    "text": "ITEM_17 — Household and Cleaning Products\n\nName: Household and Cleaning Products\nID: ITEM_17\nLocation: Household and cleaning products are on Shelf A in the East Shelving Area (ZONE_09). Shelf A is the northernmost horizontal shelf, directly south of the cashier area.\nNotes: Items include laundry detergent, dish soap, sponges, paper towels, toilet paper, and surface cleaners.",
+    "char_start": 49627,
+    "char_end": 50005,
+    "token_count": 56,
+    "entry_header": "ITEM_17 — Household and Cleaning Products"
+  },
+  {
+    "chunk_id": "semantic_074",
+    "text": "ITEM_18 — Personal Care and Toiletries\n\nName: Personal Care and Toiletries\nID: ITEM_18\nLocation: Personal care and toiletries are on Shelf B in the East Shelving Area (ZONE_09). Shelf B is the middle horizontal shelf, accessed via AISLE_05 or AISLE_06.\nNotes: Items include shampoo, toothpaste, deodorant, hand soap, and shower gel.",
+    "char_start": 50088,
+    "char_end": 50420,
+    "token_count": 51,
+    "entry_header": "ITEM_18 — Personal Care and Toiletries"
+  },
+  {
+    "chunk_id": "semantic_075",
+    "text": "ITEM_19 — Pet Food and Pet Supplies\n\nName: Pet Food and Pet Supplies\nID: ITEM_19\nLocation: Pet food and pet supplies are on Shelf C in the East Shelving Area (ZONE_09). Shelf C is the southernmost horizontal shelf, accessed via AISLE_06 or the south\naisle (AISLE_07).\nNotes: Items include dry dog food, dry cat food, canned pet food, and pet treats.",
+    "char_start": 50503,
+    "char_end": 50852,
+    "token_count": 61,
+    "entry_header": "ITEM_19 — Pet Food and Pet Supplies"
+  },
+  {
+    "chunk_id": "semantic_076",
+    "text": "SECTION 7: FEATURES AND FACILITIES",
+    "char_start": 50936,
+    "char_end": 50970,
+    "token_count": 5,
+    "entry_header": "SECTION 7: FEATURES AND FACILITIES"
+  },
+  {
+    "chunk_id": "semantic_077",
+    "text": "FEAT_01 — Basket Pile\n\nName: Basket Pile\nID: FEAT_01\nDescription: The basket pile is immediately to the right of the entrance doors when entering (i.e. west of the entrance, on the north wall).\nCustomers pick up a hand basket here when entering.\nAdjacent to: ZONE_01 (Entrance Area).",
+    "char_start": 51134,
+    "char_end": 51417,
+    "token_count": 47,
+    "entry_header": "FEAT_01 — Basket Pile"
+  },
+  {
+    "chunk_id": "semantic_078",
+    "text": "FEAT_02 — Shopping Cart Bay (Entrance)\n\nName: Shopping Cart Bay at Entrance\nID: FEAT_02\nDescription: The shopping cart bay is immediately to the left of the entrance doors when entering (i.e. east of the entrance, on the north wall,\nbetween the entrance and the cashier). Customers collect a shopping cart here when entering.\nAdjacent to: ZONE_01 (Entrance Area) and ZONE_08 (Cashier).",
+    "char_start": 51501,
+    "char_end": 51886,
+    "token_count": 61,
+    "entry_header": "FEAT_02 — Shopping Cart Bay (Entrance)"
+  },
+  {
+    "chunk_id": "semantic_079",
+    "text": "FEAT_03 — Barrier Queue Dividers\n\nName: Barrier Queue Dividers\nID: FEAT_03\nDescription: The barrier queue dividers are a row of retractable post barriers in the centre-north area of the store, immediately south of the entrance.\nThey block direct passage south from the entrance and direct customers to enter the store via the fresh produce section to the right. The bakery shelves sit just south\nof the barriers.\nAdjacent to: ZONE_01 (Entrance Area), ZONE_04 (Bakery Section), ZONE_08 (Cashier Area).",
+    "char_start": 51971,
+    "char_end": 52471,
+    "token_count": 78,
+    "entry_header": "FEAT_03 — Barrier Queue Dividers"
+  },
+  {
+    "chunk_id": "semantic_080",
+    "text": "FEAT_04 — TV Screen\n\nName: TV Screen\nID: FEAT_04\nDescription: A TV screen is mounted on the east wall of the store in the north-east corner, just east and in front of the cashier desk.\nAdjacent to: ZONE_08 (Cashier Area).",
+    "char_start": 52556,
+    "char_end": 52777,
+    "token_count": 40,
+    "entry_header": "FEAT_04 — TV Screen"
+  },
+  {
+    "chunk_id": "semantic_081",
+    "text": "FEAT_05 — Re-supply Cart (West Side)\n\nName: Re-supply Cart on the West Side\nID: FEAT_05\nDescription: A re-supply cart is parked in AISLE_01 (the West Wall Corridor), near the northern end, between the west wall and Shelf 1. It is used by staff\nto resupply the vertical shelf rows.\nAdjacent to: AISLE_01 (West Wall Corridor), ZONE_05 (Main Shelving Area).",
+    "char_start": 52861,
+    "char_end": 53215,
+    "token_count": 59,
+    "entry_header": "FEAT_05 — Re-supply Cart (West Side)"
+  },
+  {
+    "chunk_id": "semantic_082",
+    "text": "FEAT_06 — Re-supply Cart (East Side)\n\nName: Re-supply Cart on the East Side\nID: FEAT_06\nDescription: A re-supply cart is parked at the north end of the East Shelving Area (ZONE_09), between Shelf A and the cashier desk.\nAdjacent to: ZONE_09 (East Shelving Area), ZONE_08 (Cashier Area).",
+    "char_start": 53299,
+    "char_end": 53585,
+    "token_count": 47,
+    "entry_header": "FEAT_06 — Re-supply Cart (East Side)"
+  },
+  {
+    "chunk_id": "semantic_083",
+    "text": "FEAT_07 — Shopping Cart Near Produce\n\nName: Shopping Cart near Produce\nID: FEAT_07\nDescription: A shopping cart is parked in the Fresh Produce Section (ZONE_02) near the display tables.\nAdjacent to: ZONE_02 (Fresh Produce Section).",
+    "char_start": 53669,
+    "char_end": 53900,
+    "token_count": 35,
+    "entry_header": "FEAT_07 — Shopping Cart Near Produce"
+  },
+  {
+    "chunk_id": "semantic_084",
+    "text": "FEAT_08 — Shopping Cart Near Freezers\n\nName: Shopping Cart near Freezers\nID: FEAT_08\nDescription: A shopping cart is parked in the Frozen Foods Section (ZONE_06) beside the chest freezers.\nAdjacent to: ZONE_06 (Frozen Foods Section).",
+    "char_start": 53984,
+    "char_end": 54217,
+    "token_count": 35,
+    "entry_header": "FEAT_08 — Shopping Cart Near Freezers"
+  },
+  {
+    "chunk_id": "semantic_085",
+    "text": "SECTION 8: DISAMBIGUATION CASES",
+    "char_start": 54301,
+    "char_end": 54332,
+    "token_count": 4,
+    "entry_header": "SECTION 8: DISAMBIGUATION CASES"
+  },
+  {
+    "chunk_id": "semantic_086",
+    "text": "8.1 Similar-Name Disambiguation\n\nFresh vegetables versus frozen vegetables: Fresh vegetables are sold in the Fresh Produce Section (ZONE_02), on the open display tables in the\nnorth-west corner near the entrance. Frozen vegetables are sold in Freezer 1 (ZONE_06) at the south-centre of the store. These are two different\nlocations. If a customer asks for vegetables without specifying, ask whether they want fresh or frozen.\n\nFresh fruit versus frozen fruit: Fresh fruit is in the Fresh Produce Section (ZONE_02). Frozen fruit is in Freezer 1 (ZONE_06). If a customer asks for\nfruit without specifying, ask whether they want fresh or frozen.\n\nFresh tomatoes versus canned tomatoes: Fresh tomatoes are in the Fresh Produce Section (ZONE_02). Canned tomatoes are on Shelf 3 (ZONE_05). The\nstore does not supply frozen tomatoes specifically. If a customer asks for tomatoes, clarify which form they want.\n\nBottled juice (cold) versus bottled juice (room temperature) versus fresh juice: This store does not sell freshly squeezed juice. Bottled juice is\navailable in two forms: cold bottled juice in Fridge 2 (ZONE_07), and room-temperature bottled juice on Shelf 1 (ZONE_05). If a customer asks for\njuice, clarify whether they want cold or room-temperature.\n\nCold drinks versus room-temperature drinks: Cold drinks (water, soft drinks, juice, beer, iced tea) are in Fridge 2 (ZONE_07) along the south\nwall. Room-temperature drinks (water, juice cartons, soft drinks) are on Shelf 1 (ZONE_05) in the main shelving area. If a customer asks for drinks\nwithout specifying, clarify which type they want.\n\nCold ready meals versus frozen ready meals: Cold (non-frozen) ready meals are in Fridge 3 (ZONE_07) along the south wall. Frozen ready meals\nare in Freezer 2 (ZONE_06). If a customer asks for ready meals without specifying, ask whether they want cold or frozen.\n\nBread (fresh) versus packaged bread: All bread in this store is fresh and is in the Bakery Section (ZONE_04). The store does not supply packaged or\nsliced bread on the main shelves. If a customer asks for bread, the answer is always the bakery shelves.\n\nFish and meat: This store does not have a fresh fish or fresh meat counter. All fish and meat is frozen and located in Freezer 2 (ZONE_06). Sliced cold\ncuts (ham, salami) are in Fridge 3 (ZONE_07) — these are processed cured meats, not fresh meat. If a customer asks for meat, clarify whether they\nwant frozen meat (Freezer 2) or sliced cold cuts (Fridge 3).\n\nFridge 1 versus Fridge 2 versus Fridge 3: The store has three upright fridges. Fridge 1 (ZONE_03, the Dairy Fridge) is in the south-west corner\nagainst the west wall. Fridge 2 (ZONE_07) contains cold drinks and is along the south wall. Fridge 3 (ZONE_07) contains ready meals and deli\nproducts and is along the south wall, to the east of Fridge 2. These are three distinct fridges with different contents and positions.",
+    "char_start": 54496,
+    "char_end": 57389,
+    "token_count": 474,
+    "entry_header": "8.1 Similar-Name Disambiguation"
+  },
+  {
+    "chunk_id": "semantic_087",
+    "text": "Freezer 1 versus Freezer 2: The store has two chest freezers. Freezer 1 is to the west and contains frozen vegetables, frozen fruit, and frozen pizza.\nFreezer 2 is to the east of Freezer 1 and contains ice cream, frozen ready meals, and frozen fish and meat.\n\nFreezers versus fridges: The store has two chest freezers (Freezer 1 and Freezer 2) and three upright fridges (Fridge 1, Fridge 2, Fridge 3). The\nfreezers contain frozen food. The fridges contain refrigerated but non-frozen products. If a customer asks for \"the freezer\" they mean the\nchest freezers (ZONE_06). If they ask for \"the fridge\" without specifying, ask which.\n\nBakery shelves versus bakery aisle: This store does not have a dedicated bakery aisle. The bakery section consists of two shelves in the centre-north\narea below the barriers (ZONE_04). All these names refer to the same place.\n\nShelf 1 versus Shelf A: The store has shelves with both numeric labels (1 to 4 in the main shelving area) and letter labels (A to C in the east\nshelving area). Shelf 1 is the westernmost vertical shelf in the main shelving area (ZONE_05) and holds beverages. Shelf A is the northernmost\nhorizontal shelf in the east shelving area (ZONE_09) and holds household and cleaning products. These are different shelves in different parts of the\nstore.\n\nVertical shelves versus horizontal shelves: Shelves 1 to 4 in the Main Shelving Area (ZONE_05) are oriented north-to-south (called \"vertical\" in\nthis guidebook). Shelves A to C in the East Shelving Area (ZONE_09) are oriented east-to-west (called \"horizontal\" in this guidebook). All seven\nshelf rows are of normal supermarket height.\n\nCustomer-view \"left\" versus compass \"east\": Throughout this guidebook, \"left\" and \"right\" are from the customer's view facing south after entering.\nThe customer's right corresponds to compass west, and the customer's left corresponds to compass east. So the produce section, which is \"on the right\nwhen entering\", is in the north-WEST corner.\n\nEntrance versus exit: The entrance is in the centre of the north wall and is the only way into the store. The cashier area in the north-east corner is\nthe only way out of the store after paying. A customer cannot exit through the entrance, and cannot enter through the cashier.",
+    "char_start": 57391,
+    "char_end": 59652,
+    "token_count": 372,
+    "entry_header": "Freezer 1 versus Freezer 2: The store has two chest freezers. Freezer 1 is to the west and contains frozen vegetables, frozen fruit, and frozen pizza."
+  },
+  {
+    "chunk_id": "semantic_088",
+    "text": "8.2 Multi-Location Items\n\nVegetables: Fresh vegetables are in ZONE_02 (Produce Section). Frozen vegetables are in Freezer 1 (ZONE_06). Always clarify which the customer\nwants.\n\nFruit: Fresh fruit is in ZONE_02 (Produce Section). Frozen fruit is in Freezer 1 (ZONE_06). Always clarify which the customer wants.\n\nJuice: Bottled cold juice is in Fridge 2 (ZONE_07). Bottled room-temperature juice is on Shelf 1 (ZONE_05). Always clarify which the\ncustomer wants.\n\nDrinks: Cold drinks are in Fridge 2 (ZONE_07). Room-temperature drinks are on Shelf 1 (ZONE_05). Always clarify which the customer wants.\n\nReady meals: Cold ready meals are in Fridge 3 (ZONE_07). Frozen ready meals are in Freezer 2 (ZONE_06). Always clarify which the customer wants.\n\nTomatoes: Fresh tomatoes are in ZONE_02. Canned tomatoes are on Shelf 3 (ZONE_05). The store does not supply frozen tomatoes specifically.\n\nMeat: Frozen meat (and fish) is in Freezer 2 (ZONE_06). Sliced cold cuts and processed meats (ham, salami) are in Fridge 3 (ZONE_07). The store does not\nsell fresh raw meat at a counter.",
+    "char_start": 59735,
+    "char_end": 60807,
+    "token_count": 168,
+    "entry_header": "8.2 Multi-Location Items"
+  },
+  {
+    "chunk_id": "semantic_089",
+    "text": "8.3 Out-of-Scope Questions\n\nPrice information: The guidebook does not contain any product prices. the VH cannot answer questions about how much anything costs.\n\nOpening hours: The guidebook does not contain information about store opening or closing times.\n\nSupply availability: The guidebook does not record whether any item is currently in supply or out of supply.\n\nStaff names: The guidebook does not record the names of any supermarket staff other than the virtual guide, the VH.\n\nProducts not supplied: This store does not supply the following: fresh fish at a counter, fresh meat at a counter, hot food, prepared deli food made to\norder, alcohol other than beer (no wine, spirits, or cocktails), tobacco products, magazines, newspapers, books, electronics, clothing, toys, kitchen\nequipment, flowers, garden supplies, baby products such as nappies or formula, medicines, vitamins. If a customer asks for any of these, state\nthat the store does not carry them.\n\nOutside the store: The guidebook covers only the interior of the supermarket. the VH cannot answer questions about parking, the surrounding\nstreets, public transport, or other shops.\n\nRecipes and cooking advice: The guidebook does not contain recipes or cooking instructions. If a customer asks how to cook or prepare an item,\nstate that this is not information you have.\n\nNutritional information: The guidebook does not contain nutritional facts, allergen information, or ingredient lists for any product.\n\nOrigin and supplier information: The guidebook does not contain information about where products are sourced from, manufacturer details, or country of\norigin.",
+    "char_start": 60890,
+    "char_end": 62523,
+    "token_count": 248,
+    "entry_header": "8.3 Out-of-Scope Questions"
+  },
+  {
+    "chunk_id": "semantic_090",
+    "text": "SECTION 9: COMPOUND SHOPPING SCENARIOS",
+    "char_start": 62606,
+    "char_end": 62644,
+    "token_count": 5,
+    "entry_header": "SECTION 9: COMPOUND SHOPPING SCENARIOS"
+  },
+  {
+    "chunk_id": "semantic_091",
+    "text": "This section provides example route plans for customers picking up multiple items.",
+    "char_start": 62727,
+    "char_end": 62809,
+    "token_count": 12,
+    "entry_header": "This section provides example route plans for customers picking up multiple items."
+  },
+  {
+    "chunk_id": "semantic_092",
+    "text": "SCENARIO_01 — Bread, milk, and eggs\n\nItems requested: bread, milk, eggs. Route summary: Bread is in the Bakery Section (ZONE_04). Milk and eggs are\nboth in the Dairy Fridge (ZONE_03, Fridge 1). A good route is: from the entrance, turn right into the produce section, then walk south through\nAISLE_01 (the west wall corridor) to Fridge 1 in the south-west corner for milk and eggs, walk east along the bottom, then north through the\nopen floor between the shelving areas, to reach the bakery in the centre-north, then exit via cashier.",
+    "char_start": 62892,
+    "char_end": 63426,
+    "token_count": 91,
+    "entry_header": "SCENARIO_01 — Bread, milk, and eggs"
+  },
+  {
+    "chunk_id": "semantic_093",
+    "text": "SCENARIO_02 — Pasta, pasta sauce, and cheese\n\nItems requested: pasta, pasta sauce, cheese. Route summary: Pasta is on Shelf 2 (ZONE_05). Pasta sauce in jars is on\nShelf 3 (ZONE_05), the next shelf to the east. Cheese is in the Dairy Fridge (ZONE_03, Fridge 1). A good route is: from the entrance, turn right\ninto the produce section, then enter AISLE_03 from the north. Pick up pasta from Shelf 2 on your west side and pasta sauce from Shelf 3 on your east\nside. Continue south, then turn west to reach Fridge 1 in the south-west corner.",
+    "char_start": 63510,
+    "char_end": 64047,
+    "token_count": 97,
+    "entry_header": "SCENARIO_02 — Pasta, pasta sauce, and cheese"
+  },
+  {
+    "chunk_id": "semantic_094",
+    "text": "SCENARIO_03 — Snacks and drinks for a party\n\nItems requested: chips, chocolate, soft drinks, beer. Route summary: Chips and chocolate are on Shelf 4 (ZONE_05).\nRoom-temperature soft drinks are on Shelf 1 (ZONE_05). Beer is in Fridge 2 (ZONE_07). A good route is: from the entrance, turn right into the produce\nsection, walk south through AISLE_02 (drinks on Shelf 1 to the west of the aisle), then through AISLE_04 to reach Shelf 4 (snacks on the east side of\nthe aisle), then continue south to Fridge 2 along the south wall for beer.",
+    "char_start": 64130,
+    "char_end": 64664,
+    "token_count": 93,
+    "entry_header": "SCENARIO_03 — Snacks and drinks for a party"
+  },
+  {
+    "chunk_id": "semantic_095",
+    "text": "SCENARIO_04 — A fresh meal: vegetables, frozen fish, rice\n\nItems requested: fresh vegetables, frozen fish, rice. Route summary: Fresh vegetables are in the Produce Section (ZONE_02), on\nthe right when entering. Frozen fish is in Freezer 2 (ZONE_06). Rice is on Shelf 2 (ZONE_05). A good route is: pick up vegetables in the produce\nsection on entry, walk south through AISLE_02 or AISLE_03 to pick up rice from Shelf 2, continue south to Freezer 2 in the south-centre.",
+    "char_start": 64747,
+    "char_end": 65214,
+    "token_count": 78,
+    "entry_header": "SCENARIO_04 — A fresh meal: vegetables, frozen fish, rice"
+  },
+  {
+    "chunk_id": "semantic_096",
+    "text": "SCENARIO_05 — Cleaning supplies and toiletries\n\nItems requested: laundry detergent, toilet paper, shampoo, toothpaste. Route summary: Detergent and toilet paper are on Shelf A (ZONE_09). Shampoo\nand toothpaste are on Shelf B (ZONE_09). A good route is: from the entrance, turn right into the produce section, walk south through any aisle\nof the main shelving area, then walk east past Shelf 4 to the east shelving area. Pick up Shelf A items, then move to AISLE_05 or AISLE_06 to access\nShelf B.",
+    "char_start": 65297,
+    "char_end": 65792,
+    "token_count": 82,
+    "entry_header": "SCENARIO_05 — Cleaning supplies and toiletries"
+  },
+  {
+    "chunk_id": "semantic_097",
+    "text": "SCENARIO_06 — Pet supplies and food shopping\n\nItems requested: dry dog food, fresh vegetables, dairy. Route summary: Dog food is on Shelf C (ZONE_09). Fresh vegetables are in\nthe Produce Section (ZONE_02). Dairy is in Fridge 1 (ZONE_03). A good route is: pick up fresh vegetables in the produce section on entry, walk south\nthrough AISLE_01 to Fridge 1 for dairy, then walk east through AISLE_07 (the south aisle) to access Shelf C for pet food.",
+    "char_start": 65875,
+    "char_end": 66320,
+    "token_count": 76,
+    "entry_header": "SCENARIO_06 — Pet supplies and food shopping"
+  },
+  {
+    "chunk_id": "semantic_098",
+    "text": "END OF GUIDEBOOK",
+    "char_start": 66403,
+    "char_end": 66419,
+    "token_count": 3,
+    "entry_header": "END OF GUIDEBOOK"
+  }
+]

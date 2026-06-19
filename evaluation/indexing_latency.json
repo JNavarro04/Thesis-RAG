@@ -1,0 +1,10 @@
+{
+  "fixed_chunking_seconds": 0.0044,
+  "fixed_embedding_seconds": 9.8129,
+  "fixed_indexing_seconds": 0.0929,
+  "fixed_total_seconds": 9.9057,
+  "semantic_chunking_seconds": 0.0104,
+  "semantic_embedding_seconds": 10.9624,
+  "semantic_indexing_seconds": 0.1325,
+  "semantic_total_seconds": 11.0949
+}

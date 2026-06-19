@@ -1,0 +1,22 @@
+# Environment variables / secrets
+.env
+*.json.key
+*credentials*.json
+*service-account*.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+pyvenv.cfg
+
+# Vector store (regeneratable from data/ + pipeline/)
+chroma_db/
+
+# OS junk
+.DS_Store
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
